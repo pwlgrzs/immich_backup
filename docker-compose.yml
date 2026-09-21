@@ -8,3 +8,8 @@ services:
     volumes:
       - ${UPLOAD_LOCATION}:${UPLOAD_LOCATION}
       - ${BACKUP_PATH}:${BACKUP_PATH}
+      # The cron job runs as root, so Borg's cache lives in /root/.cache/borg
+      - borg-cache:/root/.cache/borg
+
+volumes:
+  borg-cache:

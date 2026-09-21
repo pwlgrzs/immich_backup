@@ -24,9 +24,9 @@ if ! getent passwd "${PUID}" > /dev/null 2>&1; then
     useradd -u "${PUID}" -g "${PGID}" -d /home/backupuser -s /bin/bash -M backupuser
 fi
 
-# Ensure cache directory exists and is owned correctly
-mkdir -p /home/backupuser/.cache/borg
-chown -R "${PUID}:${PGID}" /home/backupuser/.cache/borg
+# NOTE: the backup job runs as root, so Borg's cache is /root/.cache/borg
+# (persisted by the borg-cache volume in docker-compose.yml). PUID/PGID only
+# affect the log file ownership below.
 
 # Ensure log file exists and is writable
 touch /var/log/backup.log

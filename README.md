@@ -13,7 +13,7 @@ A lightweight Docker container that automates [Immich](https://immich.app/) back
 - Borg archive verification after each run
 - Configurable retention policy (daily, weekly, monthly)
 - Automatic pruning and compaction
-- Persistent Borg cache across container recreations
+- Persistent Borg cache (`borg-cache` named volume at `/root/.cache/borg`) across container recreations
 - Log rotation (last 1000 lines retained)
 - Telegram notifications on success and failure (Borg warnings, e.g. a file
   changing mid-backup, are logged but do not fail the run)
@@ -54,8 +54,14 @@ cp .env.example .env
 | `KEEP_DAILY`          | Number of daily archives to keep (`0` to disable)    | `7`                        |
 | `KEEP_WEEKLY`         | Number of weekly archives to keep (`0` to disable)   | `4`                        |
 | `KEEP_MONTHLY`        | Number of monthly archives to keep (`0` to disable)  | `3`                        |
+| `FULL_BACKUP`         | `1` = pg_dump + Borg archive (default), `0` = DB dump only, no Borg | `1`         |
+| `PUID` / `PGID`       | Owner of the log file inside the container (default `1000`/`1000`). The backup job itself runs as root, see below | `1000` |
 | `TELEGRAM_BOT_TOKEN`  | Telegram bot token (optional)                        | `123456:ABCDEF...`         |
 | `TELEGRAM_CHAT_ID`    | Telegram chat ID (optional)                          | `123456789`                |
+
+> **Note:** the backup job runs as **root** inside the container (cron and Borg
+> both run as root). `PUID`/`PGID` only set the ownership of the log file, so
+> files written to `$UPLOAD_LOCATION/database-backup/` (the DB dump) are owned by root.
 
 ### 3. Build and start
 
