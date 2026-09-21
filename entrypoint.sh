@@ -72,7 +72,7 @@ touch /var/log/backup.log
 crond -f -l 6 &
 CROND_PID=$!
 
-tail -f /var/log/backup.log &
+tail -F /var/log/backup.log &
 TAIL_PID=$!
 
 trap 'kill "${CROND_PID}" "${TAIL_PID}" 2>/dev/null || true' TERM INT

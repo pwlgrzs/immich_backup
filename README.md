@@ -110,7 +110,7 @@ docker compose exec immich-backup /usr/local/bin/backup.sh
 ```bash
 docker compose logs -f immich-backup
 # or inside the container:
-docker compose exec immich-backup tail -f /var/log/backup.log
+docker compose exec immich-backup tail -F /var/log/backup.log
 ```
 
 ## Restore

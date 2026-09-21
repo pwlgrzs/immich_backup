@@ -38,9 +38,13 @@ fi
 
 echo "[$(date)] Starting Immich full backup..."
 
-# Log rotation: keep last 1000 lines
+# Log rotation: keep last 1000 lines. Rewrite the file in place (no mv) so the
+# file descriptors held by cron (>> redirect) and the entrypoint's `tail -F`
+# stay valid; replacing the file would orphan them and lose all later output.
 if [ -f "$LOG_FILE" ]; then
-    tail -n 1000 "$LOG_FILE" > "${LOG_FILE}.tmp" && mv "${LOG_FILE}.tmp" "$LOG_FILE"
+    tail -n 1000 "$LOG_FILE" > "${LOG_FILE}.tmp" \
+        && cat "${LOG_FILE}.tmp" > "$LOG_FILE"
+    rm -f "${LOG_FILE}.tmp"
 fi
 
 mkdir -p "${UPLOAD_LOCATION}/database-backup"
