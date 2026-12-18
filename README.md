@@ -2,7 +2,7 @@
 
 > :warning: This project was developed with the help of AI tools. Review all scripts before running in production.
 
-A lightweight Docker container that automates [Immich](https://immich.app/) backups using `pg_dump` for the database and [BorgBackup](https://borgbackup.readthedocs.io/) for files. Built on Alpine Linux with `postgresql17-client` for full Immich DB compatibility.
+A lightweight Docker container that automates [Immich](https://immich.app/) backups using `pg_dump` for the database and [BorgBackup](https://borgbackup.readthedocs.io/) for files. Built on Alpine Linux with `postgresql19-client` (pg_dump 19 also dumps older servers, so PostgreSQL 14-19 work).
 
 ## Features
 

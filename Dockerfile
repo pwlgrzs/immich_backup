@@ -1,8 +1,8 @@
-FROM alpine:3.21
+FROM alpine:3.25
 
 RUN apk add --no-cache \
     borgbackup \
-    postgresql17-client \
+    postgresql19-client \
     dcron \
     bash \
     tzdata \
